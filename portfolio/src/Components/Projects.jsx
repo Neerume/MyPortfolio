@@ -5,15 +5,15 @@ const projects = [
   {
     title: "RecipeNest",
     description:
-      "Full-stack recipe sharing application with authentication, likes, comments, and recipe management.",
+    "Full-stack recipe sharing application built with React and ASP.NET Core Web API. Frontend is deployed, backend API source code available on GitHub.",
     demo: "https://recipenest-one.vercel.app",
     github: "https://github.com/Neerume/RecipeNest",
   },
   {
-    title: "Project 2",
-    description: "Description of your second project.",
-    demo: "#",
-    github: "#",
+    title: "Cafe Landing Page",
+    description: "Responsive cafe landing page built with React showcasing UI design and modern layout principles.",
+    demo: "https://react-projects-iria.vercel.app/",
+    github: "https://github.com/Neerume/React-Projects/tree/main/Cafe_Website",
   },
   {
     title: "Project 3",
@@ -43,21 +43,8 @@ const Projects = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
-            <div
-              key={index}
-              className="
-                bg-gray-900
-                border
-                border-gray-700
-                rounded-xl
-                p-6
-                hover:-translate-y-2
-                hover:border-blue-500
-                transition-all
-                duration-300
-                shadow-lg
-              "
-            >
+            <div key={index} className="bg-gray-900 border border-gray-700 rounded-xl p-6 hover:-translate-y-2 hover:border-blue-500 transition-all duration-300 shadow-lg">
+            
               <h3 className="text-2xl font-bold text-blue-400 mb-3">
                 {project.title}
               </h3>
@@ -67,36 +54,13 @@ const Projects = () => {
               </p>
 
               <div className="flex gap-3">
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    bg-blue-500
-                    hover:bg-blue-600
-                    px-4
-                    py-2
-                    rounded-lg
-                    font-medium
-                  "
-                >
+                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="bg-blue-500 hover:bg-blue-600 px-4    
+                    py-2 rounded-lg font-medium">
                   Live Demo
                 </a>
 
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    border
-                    border-gray-500
-                    hover:border-white
-                    px-4
-                    py-2
-                    rounded-lg
-                    font-medium
-                  "
-                >
+                <a href={project.github} target="_blank" rel="noopener noreferrer"
+                  className="border border-gray-500 hover:border-white px-4 py-2 rounded-lg font-medium">
                   GitHub
                 </a>
               </div>
