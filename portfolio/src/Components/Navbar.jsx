@@ -1,82 +1,147 @@
- import React from 'react'
- import {FaBars, FaXmark} from 'react-icons/fa6'; 
- import { useState } from 'react';
- const Navbar = () => {
+import React, { useState } from "react";
+import { FaBars, FaXmark } from "react-icons/fa6";
 
-  const [showMenu, setShowMenu]= useState(false);
+const Navbar = () => {
+  const [showMenu, setShowMenu] = useState(false);
 
+  const closeMenu = () => {
+    setShowMenu(false);
+  };
 
-   return (
-     <nav className='fixed w-full z-50 bg-dark-100/90 backdrop-blur-sm px-4 py-8 shadow-lg'>
-      <div className='container md:mx-auto flex justify-between items-center'>
+  return (
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#1a1a1a]/90 backdrop-blur-sm shadow-lg">
+      {/* NAVBAR CONTAINER */}
+      <div
+        className="
+        container
+        mx-auto
+        px-4
+        sm:px-6
+        lg:px-8
+        py-5
+        flex
+        justify-between
+        items-center
+      "
+      >
+        {/* LOGO */}
         <div>
-          <a href="#" className="text-3xl font-bold text-white">
-            Neera
-            <span className="text-blue">Khatri</span>
+          <a href="#home" className="text-2xl sm:text-3xl font-bold text-white">
+            Neera <span className="text-blue-400">Khatri</span>
           </a>
         </div>
 
-        <div className="hidden md:flex space-x-10">
-          <a href ="#home" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Home</span>
-            <span className="absolute left-0 bottom-1 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+        {/* DESKTOP MENU */}
+        <div className="hidden md:flex items-center space-x-6 lg:space-x-10">
+          <a
+            href="#home"
+            className="relative text-white transition duration-300 hover:text-purple-400 group"
+          >
+            Home
+            <span className="absolute left-0 -bottom-2 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
           </a>
-          <a href="#about" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>About</span>
-            <span className ="absolute left-0 bottom-1 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
-          </a> 
-             <a href="#skills" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Skills</span>
-            <span className ="absolute left-0 bottom-1 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
-          </a> 
-              <a href="#projects" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Projects</span>
-            <span className ="absolute left-0 bottom-1 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
-          </a> 
-              <a href="#contact" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Contact</span>
-            <span className ="absolute left-0 bottom-1 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+
+          <a
+            href="#about"
+            className="relative text-white transition duration-300 hover:text-purple-400 group"
+          >
+            About
+            <span className="absolute left-0 -bottom-2 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+
+          <a
+            href="#skills"
+            className="relative text-white transition duration-300 hover:text-purple-400 group"
+          >
+            Skills
+            <span className="absolute left-0 -bottom-2 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+
+          <a
+            href="#projects"
+            className="relative text-white transition duration-300 hover:text-purple-400 group"
+          >
+            Projects
+            <span className="absolute left-0 -bottom-2 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+
+          <a
+            href="#contact"
+            className="relative text-white transition duration-300 hover:text-purple-400 group"
+          >
+            Contact
+            <span className="absolute left-0 -bottom-2 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
           </a>
         </div>
 
-        {/*Mobile Button*/}
-        <div className='md:hidden'>
-          {
-            showMenu?
-            <FaBars onClick={()=>setShowMenu(!showMenu)}className ='text-2xl cursor-pointer'/>:
-            <FaXmark onClick={()=>setShowMenu(!showMenu)} className="text-2xl cursor-pointer"/>
-          }
-              
-            </div>
+        {/* MOBILE MENU BUTTON */}
+        <button
+          onClick={() => setShowMenu(!showMenu)}
+          className="md:hidden text-white text-2xl p-2"
+          aria-label="Toggle menu"
+        >
+          {showMenu ? <FaXmark /> : <FaBars />}
+        </button>
       </div>
 
-      {/*Mobile Menus*/}
+      {/* MOBILE MENU */}
+      {showMenu && (
+        <div
+          className="
+          md:hidden
+          bg-[#1f1f1f]
+          border-t
+          border-gray-700
+          px-6
+          py-8
+          shadow-xl
+        "
+        >
+          <div className="flex flex-col items-center gap-6">
+            <a
+              href="#home"
+              onClick={closeMenu}
+              className="text-white text-lg hover:text-blue-400 transition duration-300"
+            >
+              Home
+            </a>
 
-      {
-        showMenu && (
-          <div className="md:hidden mt-4 bg-dark-300 p-4 h-screen rounded-lg flex flex-col space-y-4 text-center justify-center">
-            <a onClick={()=>setShowMenu(!showMenu)} href ="#home" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Home</span>
-          </a>
-          <a onClick={()=>setShowMenu(!showMenu)}  href="#about" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>About</span>
-          </a> 
-             <a onClick={()=>setShowMenu(!showMenu)} href="#skills" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Skills</span>
-          </a> 
-              <a onClick={()=>setShowMenu(!showMenu)} href="#projects" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Projects</span>
-          </a> 
-              <a onClick={()=>setShowMenu(!showMenu)} href="#contact" className="relative text-white/800 transition duration-300 hover:text-purple group">
-            <span>Contact</span>
-          </a>
+            <a
+              href="#about"
+              onClick={closeMenu}
+              className="text-white text-lg hover:text-blue-400 transition duration-300"
+            >
+              About
+            </a>
+
+            <a
+              href="#skills"
+              onClick={closeMenu}
+              className="text-white text-lg hover:text-blue-400 transition duration-300"
+            >
+              Skills
+            </a>
+
+            <a
+              href="#projects"
+              onClick={closeMenu}
+              className="text-white text-lg hover:text-blue-400 transition duration-300"
+            >
+              Projects
+            </a>
+
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="text-white text-lg hover:text-blue-400 transition duration-300"
+            >
+              Contact
+            </a>
           </div>
-        )
-      }
-    
-     </nav>
-   )
- }
- 
- export default Navbar
- 
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;

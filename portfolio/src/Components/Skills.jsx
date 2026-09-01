@@ -1,51 +1,94 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import {skills} from '../assets/assets'
+import React from "react";
+import { motion } from "framer-motion";
+import { skills } from "../assets/assets";
+
 const Skills = () => {
   return (
-    <motion.div
-      initial={{opacity:0, y:50}}
-      whileInView={{opacity:1, y:0}}
-      transition={{duration:1, ease:'easeOut'}}
-      viewport={{once:false, amount:0.2}} /*animation triggers when 20% of the element is visible*/
+    <motion.section
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.2 }}
       id="skills"
-      className="py-20 bg-dark-20 0"
+      className="py-16 sm:py-20"
     >
-
-      <div className="container mx-auto px-6">
-        <h2 className='text-3xl font-bold text-center mb-4'>
-          My<span className='text-blue '>Skills</span>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-4">
+          My <span className="text-blue-500">Skills</span>
         </h2>
-        <p className='text-gray-400 text-center max-w-2xl mx-auto mb-16'>Technologies and tools I work with.</p>
 
-        <motion.div 
-        initial={{opacity:0, y:-50}}
-         whileInView={{opacity:1, y:0}}
-         transition={{duration:4}}
+        <p className="text-gray-400 text-center text-sm sm:text-base max-w-2xl mx-auto mb-10 sm:mb-16">
+          Technologies and tools I work with.
+        </p>
 
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-col-3 gap-8 max-w-5xl mx-auto">
-          {
-            skills.map((skill, index)=>(
-              <div key={index} className="bg-dark-300 rounded-2xl p-6  hover:shadow-lg  hover:shadow-[#90EE90] hover:-translate-y-2 transition duration-300 cursor-pointer">
-                  <div className='flex text-2xl'>
-                    <skill.icon className='text-4xl text-blue-400 mb-3'/>
-                    <h3 className='ml-3'>{skill.category}</h3>
-                    
-                </div>
-                <div className='my-3 '>
-                  {skill.items.map((item,i)=>(
-                    <span key={i} className='bg-dark-400 rounded-full text-sm px-3 py-1 mx-1'>{item.name}</span>
-                  ))}
-                </div>
+        {/* Skills Grid */}
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="
+            grid
+            grid-cols-1
+            sm:grid-cols-2
+            lg:grid-cols-3
+            gap-6
+            max-w-6xl
+            mx-auto
+          "
+        >
+          {skills.map((skill, index) => (
+            <div
+              key={index}
+              className="
+                bg-gray-900
+                rounded-2xl
+                p-5
+                sm:p-6
+                shadow-md
+                hover:shadow-lg
+                hover:shadow-green-300/20
+                hover:-translate-y-2
+                transition-all
+                duration-300
+                cursor-pointer
+              "
+            >
+              {/* Icon + Category */}
+              <div className="flex items-center mb-4">
+                <skill.icon className="text-3xl sm:text-4xl text-blue-400" />
+
+                <h3 className="ml-3 text-lg sm:text-xl font-semibold">
+                  {skill.category}
+                </h3>
               </div>
-            ))
-          }
+
+              {/* Skill Tags */}
+              <div className="flex flex-wrap gap-2">
+                {skill.items.map((item, i) => (
+                  <span
+                    key={i}
+                    className="
+                      bg-gray-800
+                      rounded-full
+                      text-xs
+                      sm:text-sm
+                      px-3
+                      py-1
+                      text-gray-300
+                    "
+                  >
+                    {item.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </motion.div>
       </div>
+    </motion.section>
+  );
+};
 
-
-    </motion.div>
-  )
-}
-
-export default Skills
+export default Skills;
